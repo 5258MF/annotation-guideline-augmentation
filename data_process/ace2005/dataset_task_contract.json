@@ -1,0 +1,84 @@
+{
+  "schema_version": "creator-dataset-task-contract-v1",
+  "dataset_id": "ace2005-chinese-head-entity-mentions",
+  "task_id": "head-entity-mention-recognition",
+  "data_language": "zh-CN",
+  "guidance_language": "zh-CN",
+  "targets": ["FAC", "GPE", "LOC", "ORG", "PER", "VEH", "WEA"],
+  "input_contract": {
+    "type": "object",
+    "required": ["sample_id", "text"],
+    "properties": {
+      "sample_id": {"type": "string"},
+      "text": {"type": "string"}
+    },
+    "additional_properties": false
+  },
+  "gold_contract": {
+    "type": "object",
+    "required": ["entities"],
+    "properties": {
+      "entities": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["label", "text", "start", "end"],
+          "properties": {
+            "label": {"type": "string", "enum_ref": "targets"},
+            "text": {"type": "string"},
+            "start": {"type": "integer"},
+            "end": {"type": "integer"}
+          },
+          "additional_properties": false
+        }
+      }
+    },
+    "additional_properties": false
+  },
+  "public_output_contract": {
+    "type": "object",
+    "required": ["sample_id", "text", "annotation"],
+    "properties": {
+      "sample_id": {"type": "string"},
+      "text": {"type": "string"},
+      "annotation": {"type": "string"}
+    },
+    "additional_properties": false
+  },
+  "immutable_bindings": [
+    {"input_pointer": "/sample_id", "output_pointer": "/sample_id"},
+    {"input_pointer": "/text", "output_pointer": "/text"}
+  ],
+  "record_fields": {
+    "sample_id": {"pointer": "/sample_id", "type": "string"},
+    "input_text": {"pointer": "/input/text", "type": "string"},
+    "source_genre": {"pointer": "/source/genre", "type": "string"}
+  },
+  "analysis_units": {
+    "path": "/analysis_units",
+    "fields": {
+      "target": {"pointer": "/label", "type": "string", "enum_ref": "targets"},
+      "surface": {"pointer": "/text", "type": "string"},
+      "start": {"pointer": "/start", "type": "integer"},
+      "end": {"pointer": "/end", "type": "integer"}
+    }
+  },
+  "output_representation": {
+    "kind": "inline_tagged_text",
+    "source_units": {
+      "path": "/entities",
+      "fields": {"target": "/label", "surface": "/text", "start": "/start", "end": "/end"}
+    },
+    "output_pointer": "/annotation",
+    "source_text_field": "record.input_text",
+    "tag_style": "target_id_xml_element",
+    "ordering": "source_span_order",
+    "span_policy": "flat_non_overlapping"
+  },
+  "query_fields": [
+    "record.sample_id", "record.input_text", "record.source_genre",
+    "unit.target", "unit.surface", "unit.start", "unit.end"
+  ],
+  "query_operations": ["aggregate", "context", "count", "crosstab", "filter", "representative_examples"],
+  "examples": {"policy": "omit", "maximum": 0}
+}

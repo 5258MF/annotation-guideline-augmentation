@@ -1,0 +1,26 @@
+# 公开版只含代码、实验文档和复现脚本。
+# 原始数据、衍生数据、金标、论文 PDF、模型权重与运行产物留在本地。
+
+# ACE 原始归档
+source_datasets/
+
+# 衍生数据与金标（保留各目录下的 README 说明）
+datasets/**/*.jsonl
+datasets/**/*.json
+trial-data/**/*.jsonl
+trial-data/**/*.json
+
+# 论文与官方指南 PDF
+*.pdf
+
+# 模型权重与运行产物
+models/
+*.zip
+data_process/ace2005/reports/
+*.log
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
